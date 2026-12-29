@@ -32,4 +32,28 @@ namespace UIHelper {
             bitmap
         }
     }
+
+    export function generatePlayerInventoryBase(x: number, y: number, size: number, hotbar: { space: number } | true, transformator?: (offsetX: number, offsetY: number, index: number) => Partial<UI.IInvSlotElement>): UI.ElementSet {
+        const elements: UI.ElementSet = {};
+        let yEnd = 3 + (hotbar != null ? 1 : 0);
+
+        for(let yOffset = 0; yOffset < yEnd; yOffset++) {
+            for(let xOffset = 0; xOffset < 9; xOffset++) {
+                const index = (yOffset * 9) + xOffset;
+                let element: UI.UIInvSlotElement = {
+                    type: "invSlot",
+                    x: x + (xOffset * size),
+                    y: y + (yOffset * size) + (yOffset == 3 ? ((hotbar && (hotbar as Scriptable).space) ?? 15) : 0),
+                    size: size,
+                    index: index
+                }
+                elements["slot_" + index] = element;
+
+                if(transformator != null) {
+                    Object.assign(element, transformator(yOffset, xOffset, index));
+                }
+            }
+        }
+        return elements;
+    }
 }

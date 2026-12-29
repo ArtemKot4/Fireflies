@@ -80,7 +80,6 @@ namespace SerializeableStorage {
 		for(const entry of clearOnUnloadList) {
 			const [classLink, keyName, defaultValue] = entry;
 			classLink[keyName] = defaultValue;
-			alert("очищено: " + JSON.stringify(classLink[keyName]));
 		}
 	});
 }
