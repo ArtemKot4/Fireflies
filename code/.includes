@@ -71,5 +71,7 @@ event/SubscribeEvent.ts
 utils/SerializeableStorage.ts
 utils/ErrorLogger.ts
 
+entity/BasicEntityWrapper.ts
+
 final.ts
 shared.ts
